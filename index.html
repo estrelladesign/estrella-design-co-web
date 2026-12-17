@@ -653,11 +653,7 @@ html[lang="en"] [data-en]{display:inline}
 <a class="btn-gold" data-i="10" href="#packages">Ver los packages</a>
 <a class="btn-ghost" data-i="11" href="#contacto">Pedir mi demo gratis</a>
 </div>
-<div class="trust-row">
-<div class="chip" data-i="12"><svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Demo gratis, sin compromiso</div>
-<div class="chip" data-i="13"><svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>100% adaptado a celular</div>
-<div class="chip" data-i="14"><svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Hecho a tu medida en Puerto Rico</div>
-</div>
+
 <div class="scroll-cue"><div class="line"></div><span data-i="15">Scroll</span></div>
 </section>
 <section class="stats reveal">
@@ -1281,7 +1277,7 @@ document.documentElement.classList.add('js-ready');
   els.forEach(function(el){ var m=el.innerHTML.trim().match(/^(<svg[\s\S]*?<\/svg>\s*)/); el._pre=m?m[1]:''; });
   var attrEls=[].slice.call(document.querySelectorAll('[data-a-placeholder],[data-a-aria-label]'));
   var lang='es';
-  try{ var sv=localStorage.getItem('edc-lang'); if(sv==='en'||sv==='es') lang=sv; else if((navigator.language||'').toLowerCase().indexOf('en')===0) lang='en'; }catch(e){}
+  try{ var sv=localStorage.getItem('edc-lang-v2'); if(sv==='en'||sv==='es') lang=sv; }catch(e){}
   var listeners=[];
   window.edcOnLang=function(fn){ listeners.push(fn); };
   window.edcLang=function(){ return lang; };
@@ -1295,7 +1291,7 @@ document.documentElement.classList.add('js-ready');
     var md=document.querySelector('meta[name="description"]');
     if(md) md.setAttribute('content', l==='en' ? 'Custom websites for businesses in Puerto Rico. Free demo before you commit.' : 'Sitios web hechos a la medida para negocios en Puerto Rico. Demo gratis antes de comprometerte.');
     var t=document.getElementById('langToggle'); if(t) t.textContent = l==='en' ? 'ES' : 'EN';
-    if(save){ try{ localStorage.setItem('edc-lang',l); }catch(e){} }
+    if(save){ try{ localStorage.setItem('edc-lang-v2',l); }catch(e){} }
     listeners.forEach(function(fn){ try{fn(l);}catch(e){} });
   }
   var tg=document.getElementById('langToggle');
